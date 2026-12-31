@@ -56,3 +56,32 @@ FOLDER GUIDE:
 06_results           Consolidated measurements
 07_final_conclusions Validated findings
 templates            Reusable note formats
+
+---
+
+# IICPC GPU Kernel Optimization Challenge
+
+This repository also contains engineering and research work focused on
+optimizing GPU inference for the Qwen3.5-0.8B model.
+
+## Project Areas
+
+- Custom Triton kernels for convolution, Gated Delta Network operations,
+  and gated RMSNorm.
+- Backbone optimization experiments involving attention execution,
+  projection precision, and inference execution.
+- Profiling, correctness validation, and performance analysis.
+
+## Current Candidate
+
+`submissions/exp_m2/` contains an experimental optimization candidate,
+including implementation files, requirements, and experiment notes.
+
+Correctness and performance claims must be tied to the corresponding
+evaluation evidence. Historical results from other experiments should
+not be attributed to this candidate.
+
+## Reproducibility
+
+Refer to the experiment README and requirements file for implementation
+and environment details.
