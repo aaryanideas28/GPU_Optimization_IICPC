@@ -1,0 +1,262 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/PageMode /UseNone
+/Pages 2 0 R
+/Type /Catalog
+>>
+endobj
+2 0 obj
+<<
+/Count 1
+/Kids [ 3 0 R ]
+/Type /Pages
+>>
+endobj
+3 0 obj
+<<
+/Contents 4 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 5 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+>>
+endobj
+4 0 obj
+<<
+/Length 4592
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 60 772.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 15 Tf 18 TL (Gated RMSNorm) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 753.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Provenance) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 726.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 10.5 Tf 13 TL (Our own Triton kernel, launched from PyTorch. Triton and PyTorch are third-party libraries; no FLA) Tj T* (code is used. The handout also includes a CUDA C++ example for this function.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 707.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Computation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 680.8898 cm
+q
+BT 1 0 0 1 0 15.5 Tm -0.137267 Tw 13 TL /F1 10.5 Tf 0 0 0 rg (x, z of shape [N, D] with D = 128 in this model; weight [D]. For each row: y = weight * x * rsqrt\(mean\(x) Tj /F1 8.5 Tf 5.25 Ts (2) Tj /F1 10.5 Tf 0 Ts (\)) Tj T* 0 Tw (+ eps\) * SiLU\(z\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 661.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Work division and fusion) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 621.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 28.5 Tm /F1 10.5 Tf 13 TL (1-D grid of ceil\(N/4\) programs, each owning a 4 x 128 block of complete rows. No num_warps is set,) Tj T* (so Triton's default of 4 warps \(128 threads\) per program applies. Mean square, reciprocal square root,) Tj T* (weighting and the SiLU gate are fused.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 602.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Data movement and precision) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 562.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 28.5 Tm /F1 10.5 Tf 13 TL (x and z are each read once and y is written once; rows are contiguous along D. Intermediates stay in) Tj T* (registers or shared memory as Triton allocates them, with no intermediate global tensor. Arithmetic is) Tj T* (FP32; output takes the input dtype \(BF16 in the model\). A row mask handles N not divisible by 4.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 543.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Why it is fast) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 516.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 10.5 Tf 13 TL (A whole row lives in one program, so the reduction needs no communication between programs, and) Tj T* (one pass replaces several operations.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 497.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Correctness) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 483.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 10.5 Tf 13 TL (16/16 evaluator cases passed. Worst relative L2 error 1.38e-05; worst max-relative error 1.54e-03.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 464.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Measured performance) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 376.8898 cm
+q
+0 0 0 rg
+BT /F2 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 6 74.5 Tm (Shape) Tj T* ET
+BT 1 0 0 1 156 74.5 Tm (Baseline \(ms\)) Tj T* ET
+BT 1 0 0 1 256 74.5 Tm (Ours \(ms\)) Tj T* ET
+BT 1 0 0 1 346 74.5 Tm (Speedup) Tj T* ET
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 6 57.1 Tm (N = 16) Tj T* ET
+BT 1 0 0 1 156 57.1 Tm (0.0322) Tj T* ET
+BT 1 0 0 1 256 57.1 Tm (0.0044) Tj T* ET
+BT 1 0 0 1 346 57.1 Tm (7.30x) Tj T* ET
+BT 1 0 0 1 6 39.7 Tm (N = 4,096) Tj T* ET
+BT 1 0 0 1 156 39.7 Tm (0.1082) Tj T* ET
+BT 1 0 0 1 256 39.7 Tm (0.0177) Tj T* ET
+BT 1 0 0 1 346 39.7 Tm (6.10x) Tj T* ET
+BT 1 0 0 1 6 22.3 Tm (N = 65,536) Tj T* ET
+BT 1 0 0 1 156 22.3 Tm (2.3921) Tj T* ET
+BT 1 0 0 1 256 22.3 Tm (0.2028) Tj T* ET
+BT 1 0 0 1 346 22.3 Tm (11.80x) Tj T* ET
+BT 1 0 0 1 6 4.9 Tm (N = 262,144) Tj T* ET
+BT 1 0 0 1 156 4.9 Tm (9.3989) Tj T* ET
+BT 1 0 0 1 256 4.9 Tm (0.7885) Tj T* ET
+BT 1 0 0 1 346 4.9 Tm (11.92x) Tj T* ET
+q
+1 J
+1 j
+.501961 .501961 .501961 RG
+.4 w
+n 0 87 m 410 87 l S
+n 0 0 m 410 0 l S
+n 0 0 m 0 87 l S
+n 410 0 m 410 87 l S
+n 0 69.6 m 410 69.6 l S
+n 0 52.2 m 410 52.2 l S
+n 0 34.8 m 410 34.8 l S
+n 0 17.4 m 410 17.4 l S
+n 150 0 m 150 87 l S
+n 250 0 m 250 87 l S
+n 340 0 m 340 87 l S
+Q
+Q
+Q
+q
+1 0 0 1 60 350.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 10.5 Tf 13 TL (Kernel speedup 8.90x \(geometric mean\). Tesla T4, handout evaluate.py \(development timing\), private) Tj T* (backbone weights, one run.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 331.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (What limits the design now) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 291.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 28.5 Tm /F1 10.5 Tf 13 TL (At N = 262,144 the x, z and y traffic implies about 255 GB/s, 80% of the T4's nominal 320 GB/s \(an) Tj T* (estimate from the timing\), so memory bandwidth is the likely limit. At very small N, GPU start-up cost is) Tj T* (likely to dominate. D must be a power of two for the Triton block. No hardware-counter profiling.) Tj T* ET
+Q
+Q
+ 
+
+endstream
+endobj
+5 0 obj
+<<
+/F1 6 0 R
+/F2 7 0 R
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/Author ()
+/CreationDate (D\07220270102132322\05305\04700\047)
+/Creator (\050unspecified\051)
+/Keywords ()
+/ModDate (D\07220270102132322\05305\04700\047)
+/Producer (ReportLab PDF Library \055 \050opensource\051)
+/Subject (\050unspecified\051)
+/Title (Gated RMSNorm)
+/Trapped /False
+>>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000142 00000 n 
+0000000341 00000 n 
+0000004985 00000 n 
+0000005026 00000 n 
+0000005133 00000 n 
+0000005245 00000 n 
+trailer
+<<
+/Size 9
+/Root 1 0 R
+/Info 8 0 R
+/ID [ <577eac4c66ea44b27efdf08691625111> <577eac4c66ea44b27efdf08691625111> ]
+>>
+startxref
+5548
+%%EOF

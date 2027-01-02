@@ -1,0 +1,257 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/PageMode /UseNone
+/Pages 2 0 R
+/Type /Catalog
+>>
+endobj
+2 0 obj
+<<
+/Count 1
+/Kids [ 3 0 R ]
+/Type /Pages
+>>
+endobj
+3 0 obj
+<<
+/Contents 4 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 5 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+>>
+endobj
+4 0 obj
+<<
+/Length 4437
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 60 772.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 15 Tf 18 TL (Conv1D decode) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 753.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Provenance) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 687.8898 cm
+q
+BT 1 0 0 1 0 54.5 Tm 13 TL /F1 10.5 Tf 0 0 0 rg (Triton kernel for this submission that ) Tj /F2 10.5 Tf (closely follows the structure of the organisers') Tj T* (examples/triton_conv_decode) Tj /F1 10.5 Tf (, which we read before writing it: the same grid idea,) Tj T* (shift-append-accumulate loop and fused SiLU. Main differences: 256-channel blocks instead of 1,024,) Tj T* (SiLU written as x * sigmoid\(x\), and zero-filled masked loads. Triton and PyTorch are third-party) Tj T* (libraries; no FLA code is used.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 668.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Computation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 641.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 10.5 Tf 13 TL (State [B, C, 4] is shifted left by one, x [B, C] is appended, and y = SiLU\(sum over 4 taps of weight x) Tj T* (state\) is returned. C = 6,144. The state is updated in place.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 622.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Work division and fusion) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 582.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 28.5 Tm /F1 10.5 Tf 13 TL -0.077461 Tw (Grid \(B, ceil\(C/256\)\): 24 programs per sequence, 256 channels each. No num_warps is set, so Triton's) Tj T* 0 Tw (default of 4 warps \(128 threads\) per program applies. Shift, append, weighted sum and SiLU are) Tj T* (fused.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 563.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Data movement and precision) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 523.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 28.5 Tm /F1 10.5 Tf 13 TL (Each old state element is loaded once, stored one slot to the left and reused from a register. One tap) Tj T* (across channels is a stride-4 access in the [B, C, 4] layout. Accumulation and SiLU are FP32; state) Tj T* (and output keep their dtype.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 504.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Why it is fast) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 490.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 10.5 Tf 13 TL (One launch does what the reference does in separate operations, without intermediate tensors.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 471.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Correctness) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 444.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 10.5 Tf 13 TL (11/11 evaluator cases passed. Worst relative L2 error 5.32e-05; worst max-relative error 4.43e-04.) Tj T* (The updated state must match exactly.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 425.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Measured performance) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 355.2898 cm
+q
+0 0 0 rg
+BT /F2 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 6 57.1 Tm (Shape) Tj T* ET
+BT 1 0 0 1 156 57.1 Tm (Baseline \(ms\)) Tj T* ET
+BT 1 0 0 1 256 57.1 Tm (Ours \(ms\)) Tj T* ET
+BT 1 0 0 1 346 57.1 Tm (Speedup) Tj T* ET
+BT /F1 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 6 39.7 Tm (B = 1) Tj T* ET
+BT 1 0 0 1 156 39.7 Tm (0.0268) Tj T* ET
+BT 1 0 0 1 256 39.7 Tm (0.0060) Tj T* ET
+BT 1 0 0 1 346 39.7 Tm (4.49x) Tj T* ET
+BT 1 0 0 1 6 22.3 Tm (B = 32) Tj T* ET
+BT 1 0 0 1 156 22.3 Tm (0.1235) Tj T* ET
+BT 1 0 0 1 256 22.3 Tm (0.0229) Tj T* ET
+BT 1 0 0 1 346 22.3 Tm (5.40x) Tj T* ET
+BT 1 0 0 1 6 4.9 Tm (B = 256) Tj T* ET
+BT 1 0 0 1 156 4.9 Tm (1.1073) Tj T* ET
+BT 1 0 0 1 256 4.9 Tm (0.1376) Tj T* ET
+BT 1 0 0 1 346 4.9 Tm (8.05x) Tj T* ET
+q
+1 J
+1 j
+.501961 .501961 .501961 RG
+.4 w
+n 0 69.6 m 410 69.6 l S
+n 0 0 m 410 0 l S
+n 0 0 m 0 69.6 l S
+n 410 0 m 410 69.6 l S
+n 0 52.2 m 410 52.2 l S
+n 0 34.8 m 410 34.8 l S
+n 0 17.4 m 410 17.4 l S
+n 150 0 m 150 69.6 l S
+n 250 0 m 250 69.6 l S
+n 340 0 m 340 69.6 l S
+Q
+Q
+Q
+q
+1 0 0 1 60 329.2898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 10.5 Tf 13 TL (Kernel speedup 5.80x \(geometric mean\). Tesla T4, handout evaluate.py \(development timing\), private) Tj T* (backbone weights, one run.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 310.2898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (What limits the design now) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 283.2898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 10.5 Tf 13 TL (The tap count K = 4 is a compile-time constant. At small B, per-launch GPU cost is a likely limit. Per-tap) Tj T* (loads are not contiguous across channels. No hardware-counter profiling.) Tj T* ET
+Q
+Q
+ 
+
+endstream
+endobj
+5 0 obj
+<<
+/F1 6 0 R
+/F2 7 0 R
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/Author ()
+/CreationDate (D\07220270102132322\05305\04700\047)
+/Creator (\050unspecified\051)
+/Keywords ()
+/ModDate (D\07220270102132322\05305\04700\047)
+/Producer (ReportLab PDF Library \055 \050opensource\051)
+/Subject (\050unspecified\051)
+/Title (Conv1D decode)
+/Trapped /False
+>>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000142 00000 n 
+0000000341 00000 n 
+0000004830 00000 n 
+0000004871 00000 n 
+0000004978 00000 n 
+0000005090 00000 n 
+trailer
+<<
+/Size 9
+/Root 1 0 R
+/Info 8 0 R
+/ID [ <f41fa8aa26430ceeeca2a4c8ea10f794> <f41fa8aa26430ceeeca2a4c8ea10f794> ]
+>>
+startxref
+5393
+%%EOF
