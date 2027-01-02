@@ -1,58 +1,33 @@
-# exp_m2 - GPU Optimization Candidate
+# IICPC GPU Optimisation Track submission: Aaryan Johri, VJTI Mumbai
 
-This directory contains a later candidate implementation for the
-IICPC GPU Kernel Optimization Challenge.
-
-## Files
-
-| File | Purpose |
+| Item | Location |
 |---|---|
-| `backbone_exp.py` | Experimental backbone execution path |
-| `backbone_exp_orig_patched.py` | Patched backbone variant without grouped mode enabled |
-| `solution.py` | Triton kernel implementations and challenge integration |
-| `solution_fla.py` | FLA-related solution variant |
-| `solution_good3.py` | Additional solution variant |
-| `requirements.txt` | FLA dependencies |
+| Kernels and backbone | `solution.py`, `backbone_exp.py` |
+| Extra libraries | `requirements.txt` |
+| One-page descriptions | `docs/` |
+| Technical report | `TECHNICAL_REPORT.pdf` |
+| Saved evaluator output | `evidence/` |
 
-## Implementation Notes
+## Results (Tesla T4, development evaluator, one run each)
 
-The experimental backbone includes:
+| Conv1D prefill | Conv1D decode | GDN prefill | GDN decode | Gated RMSNorm |
+|---|---|---|---|---|
+| 13.06x | 5.80x | 1.48x | 4.82x | 8.90x |
 
-- Grouped attention execution.
-- FP16 linear projections, with converted weights cached for reuse.
-- Custom backbone prefill/decode execution paths.
+End to end: 4.11x with private weights, 4.17x with shared weights.
+Tie-aware top-1 99.12% (strict 98.36%), mean KL 8.22e-4 on the development set.
 
-The kernel solution files include Triton implementations for challenge
-operations such as gated RMSNorm and convolution, alongside the
-corresponding GDN integration.
+## Attribution
 
-## Dependencies
+- GDN prefill uses flash-linear-attention 0.6.2.
+- Conv1D decode closely follows the organisers' `examples/triton_conv_decode`.
+- The backbone builds on the organisers' `gdnbench` code.
 
-The experiment-specific requirements are:
+## Run
 
-- `flash-linear-attention==0.6.2`
-- `fla-core==0.6.2`
+From the challenge handout directory:
 
-The repository root requirements also describe the PyTorch,
-CUDA/Triton, and model-loading environment.
+    pip install -r <this folder>/requirements.txt
+    python evaluate.py <this folder>
 
-## Validation Status
-
-- Python syntax compilation: passed locally.
-- GPU correctness evaluation: not established by this source archive.
-- GPU performance evaluation: must be associated with the exact
-  candidate and its corresponding evaluator output.
-
-The historical 3.26x result recorded under the older `sub1`
-experiment is not an `exp_m2` result and is intentionally not claimed
-here.
-
-No standalone `exp_m2` score file is included in this directory.
-Do not interpret source inclusion or syntax validation as proof of
-GPU correctness or performance.
-
-## Hardware
-
-The broader project includes NVIDIA Kaggle GPU experiments. Consult
-the corresponding experiment logs before attributing any performance
-measurement to this candidate.
+`evidence/exp_m1_oom.log` is from the earlier version without batch slicing.
