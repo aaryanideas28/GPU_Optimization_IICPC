@@ -6,8 +6,7 @@ This repository is my personal learning, research and experimentation workspace 
 
 It documents my understanding of GPU architectures, inference workloads, kernel implementations, optimisation techniques and performance analysis. It is intended to capture not only successful results, but also the reasoning, experiments and failures that lead to better engineering decisions.
 
-**This notebook is a personal research workspace and is not part of the official competition submission.**
-
+**The competition submission is in [`submissions/exp_m2/`](submissions/exp_m2/). The rest of this repository is research notes.**
 ## How I Use This Notebook
 
 1. **Understand before implementing.** Study the underlying concept, algorithm, equations, tensor shapes and data flow before writing code.
