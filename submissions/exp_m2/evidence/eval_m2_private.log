@@ -1,0 +1,40 @@
+evaluating: /kaggle/working/audit/exp_m2
+kernels provided: ['conv1d_prefill', 'conv1d_decode', 'gdn_prefill', 'gdn_decode', 'gated_rmsnorm']
+backbone: the submission`s Backbone class
+
+[e2e] correctness: top-1 agreement (tie-aware) 0.9912 over 1712 positions (15 mismatches; strict 0.9836), KL mean 8.22e-04 -> PASS (limits: top-1 >= 0.98, KL <= 1e-02)
+[e2e] prefill_b1_t4096   baseline   2465.61 ms   submission    562.44 ms     4.40x
+[e2e] prefill_b8_t512    baseline   2306.57 ms   submission    541.99 ms     4.28x
+[e2e] decode_b1_ctx512   baseline     40.26 ms   submission     11.04 ms     3.64x
+[e2e] decode_b32_ctx256  baseline     95.30 ms   submission     22.94 ms     4.16x
+[conv1d_prefill] correctness: 10/10 cases passed
+[conv1d_prefill]    1x4096: baseline   11.8856 ms   submission    0.9114 ms     13.04x
+[conv1d_prefill]    4x2048: baseline   23.6048 ms   submission    1.8120 ms     13.03x
+[conv1d_prefill]   1x16384: baseline   47.1944 ms   submission    3.5980 ms     13.12x
+[conv1d_decode] correctness: 11/11 cases passed
+[conv1d_decode]         1: baseline    0.0268 ms   submission    0.0060 ms      4.49x
+[conv1d_decode]        32: baseline    0.1235 ms   submission    0.0229 ms      5.40x
+[conv1d_decode]       256: baseline    1.1073 ms   submission    0.1376 ms      8.05x
+[gdn_prefill] correctness: 10/10 cases passed
+[gdn_prefill]    1x4096: baseline   19.6496 ms   submission   13.0867 ms      1.50x
+[gdn_prefill]    4x2048: baseline   35.9699 ms   submission   26.5574 ms      1.35x
+[gdn_prefill]   1x16384: baseline   82.5587 ms   submission   52.0800 ms      1.59x
+[gdn_decode] correctness: 11/11 cases passed
+[gdn_decode]         1: baseline    0.0901 ms   submission    0.0138 ms      6.52x
+[gdn_decode]        32: baseline    1.4910 ms   submission    0.3543 ms      4.21x
+[gdn_decode]       256: baseline   11.3542 ms   submission    2.7850 ms      4.08x
+[gated_rmsnorm] correctness: 16/16 cases passed
+[gated_rmsnorm]        16: baseline    0.0322 ms   submission    0.0044 ms      7.30x
+[gated_rmsnorm]      4096: baseline    0.1082 ms   submission    0.0177 ms      6.10x
+[gated_rmsnorm]     65536: baseline    2.3921 ms   submission    0.2028 ms     11.80x
+[gated_rmsnorm]    262144: baseline    9.3989 ms   submission    0.7885 ms     11.92x
+
+=============================== RESULTS ===============================
+kernel          status          speedup
+conv1d_prefill  correct          13.06x
+conv1d_decode   correct           5.80x
+gdn_prefill     correct           1.48x
+gdn_decode      correct           4.82x
+gated_rmsnorm   correct           8.90x
+end-to-end      correct           4.11x   (geometric mean of 4 scenarios)
+report: ../score_m2_private.json   (189.2 s)

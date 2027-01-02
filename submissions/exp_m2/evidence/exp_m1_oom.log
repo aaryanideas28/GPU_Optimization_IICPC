@@ -1,0 +1,16 @@
+Backbone classes: ['submission_solution.Backbone', 'backbone_exp.GraphBackbone', 'gdnbench.backbone.SlotBackbone', 'builtins.object']
+Traceback (most recent call last):
+  File "/kaggle/working/audit/handout/../stress.py", line 11, in <module>
+    ok = torch.isfinite(m.prefill(x(64, 4096), 4096 + 256)).all().item()
+                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/audit/exp_m1/backbone_exp.py", line 83, in prefill
+    logits = (_prefill_fwd(m, input_ids, c, self.slots) if PREFILL_OWN else m.forward(input_ids, c, self.slots))[:, -1]
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/audit/exp_m1/backbone_exp.py", line 192, in _prefill_fwd
+    qkv,cache.conv[i]=slots.conv1d_prefill(qkv, L["conv_w"])
+                      ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/audit/exp_m1/solution.py", line 80, in conv1d_prefill
+    y = torch.empty_like(x)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.76 GiB is free. Including non-PyTorch memory, this process has 12.80 GiB memory in use. Of the allocated memory 9.65 GiB is allocated by PyTorch, and 3.02 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
